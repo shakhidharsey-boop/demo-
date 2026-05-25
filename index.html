@@ -1,0 +1,232 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - GreenBasket</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #f4f9f4; /* Light Green Background */
+      overflow: hidden;
+    }
+
+    /* Background Split Effect */
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 50%;
+      height: 100%;
+      background: #4caf50; /* Main Green */
+      z-index: -1;
+      clip-path: polygon(0 0, 100% 0, 85% 100%, 0% 100%);
+    }
+
+    .login-card {
+      background: #ffffff;
+      width: 400px;
+      padding: 3rem;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      animation: slideUp 0.8s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .icon-header {
+      background: #e8f5e9;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+    }
+
+    .icon-header i {
+      font-size: 2.5rem;
+      color: #4caf50;
+    }
+
+    h2 {
+      color: #2e7d32;
+      margin-bottom: 5px;
+      font-weight: 700;
+    }
+
+    p {
+      color: #888;
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+    }
+
+    .input-group {
+      margin-bottom: 1.2rem;
+      text-align: left;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: #4caf50;
+      font-weight: 600;
+      margin-bottom: 5px;
+      margin-left: 10px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 20px;
+      border: 2px solid #eee;
+      border-radius: 30px;
+      font-size: 1rem;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .input-group input:focus {
+      border-color: #4caf50;
+      box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.1);
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      background: #4caf50;
+      color: white;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 10px;
+      box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+    }
+
+    button:hover {
+      background: #388e3c;
+      transform: translateY(-2px);
+    }
+
+    .error-msg {
+      color: #d32f2f;
+      background: #ffebee;
+      padding: 10px;
+      border-radius: 8px;
+      margin-top: 15px;
+      font-size: 0.9rem;
+      display: none; /* Hidden by default */
+      animation: shake 0.3s ease-in-out;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      body::before {
+        width: 100%;
+        height: 40%;
+        clip-path: none;
+        border-bottom-left-radius: 50px;
+        border-bottom-right-radius: 50px;
+      }
+      .login-card {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-card">
+    <div class="icon-header">
+      <i class="fas fa-leaf"></i>
+    </div>
+    <h2>Welcome Back</h2>
+    <p>Sign in to access your store</p>
+
+    <div class="input-group">
+      <label>Username</label>
+      <input type="text" id="username" placeholder="Enter username">
+    </div>
+
+    <div class="input-group">
+      <label>Password</label>
+      <input type="password" id="password" placeholder="Enter password">
+    </div>
+
+    <button onclick="validateLogin()">LOGIN</button>
+    
+    <div class="error-msg" id="errorMsg">
+      <i class="fas fa-exclamation-circle"></i> Invalid Username or Password
+    </div>
+  </div>
+
+  <script>
+    function validateLogin() {
+      // 1. Get input values
+      const user = document.getElementById("username").value;
+      const pass = document.getElementById("password").value;
+      const errorBox = document.getElementById("errorMsg");
+      const button = document.querySelector("button");
+
+      // 2. Check credentials (vijayparihar )
+      if (user === "shivamtiwari" && pass === "140604") {
+        
+        // Success Animation
+        errorBox.style.display = "none";
+        button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Redirecting...';
+        button.style.background = "#2e7d32";
+        
+        // 3. Redirect to index1.html after 1 second
+        setTimeout(() => {
+          window.location.href = "index1.html"; 
+        }, 1000);
+
+      }
+       if (user === "jayparihar" && pass === "111222") {
+        
+        // Success Animation
+        errorBox.style.display = "none";
+        button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Redirecting...';
+        button.style.background = "#2e7d32";
+        
+        // 3. Redirect to index1.html after 1 second
+        setTimeout(() => {
+          window.location.href = "index1.html"; 
+        }, 1000);
+
+      }  else {
+        // Show Error
+        errorBox.style.display = "block";
+      }
+    }
+  </script>
+
+</body>
+</html>
